@@ -1,0 +1,336 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="zh-TW"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Vibeify - 專屬 Spotify 歌單推薦&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 引入 Tailwind CSS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 引入與圖片質感相近的 Google 字體：Playfair Display (襯線) 與 Inter (無襯線) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,400&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #FCFCFD; /* 極淺的灰白背景，營造留白感 */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.font-serif-premium {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Playfair Display', Georgia, serif;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* 漸變與微調過渡效果 */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.fade-in {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: fadeIn 0.4s ease-out forwards;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes fadeIn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>from { opacity: 0; transform: translateY(8px); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>to { opacity: 1; transform: translateY(0); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="min-h-screen flex flex-col justify-between py-10 px-6"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 頂部進度條區域 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="max-w-3xl w-full mx-auto" id="progress-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex justify-between items-center text-xs font-semibold text-gray-400 mb-2 tracking-wide"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span id="progress-text"&gt;Question 1 of 5&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span id="progress-percent"&gt;20%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="w-full bg-gray-100 h-1.5 rounded-full overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="progress-bar" class="bg-violet-600 h-full transition-all duration-300" style="width: 20%;"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 主內容區（問答與結果） --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;main class="max-w-3xl w-full mx-auto my-auto py-12 flex-grow flex flex-col justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="quiz-card" class="fade-in text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- 標題 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 id="question-title" class="font-serif-premium text-4xl md:text-5xl text-[#0F172A] mb-3 leading-tight font-bold"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>How are you feeling right now?</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- 副標題 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p id="question-subtitle" class="text-gray-500 text-sm md:text-base mb-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Pick the vibe that matches your current state</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- 選項卡片網格 (雙欄) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto w-full"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- 由 JavaScript 動態生成 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- 結果展示頁面 (預設隱藏) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="result-card" class="hidden fade-in text-center max-w-2xl mx-auto w-full py-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mb-6 inline-flex p-4 bg-violet-50 rounded-full text-violet-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- 音樂符號圖示 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"&gt;&lt;/path&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="font-serif-premium text-4xl text-[#0F172A] mb-3 font-bold"&gt;Your playlist vibe is ready&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-gray-500 text-sm md:text-base mb-8"&gt;我們已為您調配好專屬的氛圍關鍵字，點擊下方即可直接在 Spotify 聆聽符合您狀態的優質歌單。&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- 已選標籤摘要 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="summary-badges" class="flex flex-wrap justify-center gap-2 mb-10 max-w-md mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- 動態注入標籤 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- 開啟 Spotify 按鈕 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a id="spotify-btn" href="#" target="_blank" class="inline-flex items-center justify-center bg-[#1DB954] hover:bg-[#1ed760] text-white font-bold py-4 px-8 rounded-full transition duration-200 gap-3 w-full max-w-sm shadow-md hover:shadow-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.563.387-.857.207-2.35-1.438-5.305-1.764-8.786-.97-.336.075-.668-.135-.744-.47-.077-.336.135-.668.47-.743 3.804-.87 7.07-.5 9.71 1.115.293.18.385.563.207.861zm1.227-2.72c-.227.367-.707.487-1.074.26-2.69-1.653-6.785-2.13-9.954-1.17-.41.124-.843-.105-.967-.515-.124-.41.105-.843.515-.967 3.63-1.1 8.14-.57 11.22 1.32.367.228.487.708.26 1.072zm.105-2.836C14.492 8.81 8.85 8.623 5.587 9.613c-.506.153-1.04-.137-1.193-.642-.153-.505.137-1.04.642-1.193 3.754-1.138 9.98-.925 13.91 1.408.455.27.605.856.335 1.31-.27.455-.856.605-1.31.335z"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Listen on Spotify</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- 重新開始按鈕 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="resetQuiz()" class="block text-gray-400 hover:text-gray-600 text-sm font-medium mt-6 mx-auto transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>← Start Over</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 底部導覽 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;footer class="max-w-3xl w-full mx-auto flex justify-between items-center text-xs text-gray-400 tracking-wider"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="btn-back" onclick="prevStep()" class="font-medium hover:text-gray-700 disabled:opacity-0 transition flex items-center gap-1" disabled&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>← Back</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span&gt;VIBEIFY 2.0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 問答資料庫</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const steps = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title: "How are you feeling right now?",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>subtitle: "Pick the vibe that matches your current state",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>key: "feeling",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>options: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "happy", text: "Happy &amp; Uplifted", emoji: "😊", query: "Happy Uplifting" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "sad", text: "Melancholy &amp; Reflective", emoji: "🌧️", query: "Sad Melancholic" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "energized", text: "Energized &amp; Pumped", emoji: "⚡", query: "Energetic Upbeat" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "calm", text: "Calm &amp; Peaceful", emoji: "🌿", query: "Calm Peaceful" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "romantic", text: "Romantic &amp; Dreamy", emoji: "💜", query: "Romantic Dreamy" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "frustrated", text: "Frustrated &amp; Intense", emoji: "🔥", query: "Anger Intense" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title: "What energy level do you want?",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>subtitle: "Set the rhythm and pace for your ears",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>key: "energy",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>options: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "low", text: "Low &amp; Relaxed", emoji: "🌊", query: "Soft Acoustic" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "medium", text: "Medium &amp; Balanced", emoji: "⚖️", query: "Midtempo" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "high", text: "High &amp; Energetic", emoji: "🚀", query: "High Energy" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title: "Which genre speaks to you?",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>subtitle: "Choose the musical style you are craving",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>key: "genre",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>options: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "pop", text: "Pop &amp; Top Hits", emoji: "🎤", query: "Pop" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "rock", text: "Rock &amp; Alternative", emoji: "🎸", query: "Rock" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "jazz", text: "Jazz &amp; Blues", emoji: "🎷", query: "Jazz" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "lofi", text: "Lo-Fi &amp; Chillhop", emoji: "🎧", query: "Lofi" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "indie", text: "Indie &amp; Folk", emoji: "🌲", query: "Indie" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "electronic", text: "Electronic &amp; Dance", emoji: "🎹", query: "EDM" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title: "What are you doing right now?",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>subtitle: "Match your soundtrack to your current task",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>key: "activity",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>options: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "working", text: "Studying &amp; Working", emoji: "💻", query: "Study Focus" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "workout", text: "Exercising &amp; Workout", emoji: "🏃‍♂️", query: "Workout Gym" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "relaxing", text: "Relaxing &amp; Doing Nothing", emoji: "🛋️", query: "Relaxing Chill" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "commuting", text: "Commuting &amp; Driving", emoji: "🚗", query: "Driving Road Trip" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "party", text: "Hosting a Party", emoji: "🥳", query: "Party Dance" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title: "Any era preferences?",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>subtitle: "Travel back in time or stay in the present",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>key: "era",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>options: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "modern", text: "Modern Hits", emoji: "✨", query: "Modern" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "2000s", text: "2000s Nostalgia", emoji: "💿", query: "2000s" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "90s", text: "90s Retro", emoji: "📻", query: "90s" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "80s", text: "80s Synth", emoji: "📼", query: "80s" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "70s", text: "70s Classic Vibe", emoji: "🎸", query: "70s" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: "none", text: "No Preference", emoji: "🌍", query: "" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currentStep = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let selections = {};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 初始化網頁</p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.onload = function() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderStep();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 渲染目前步驟</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderStep() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const stepData = steps[currentStep];</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 更新進度條與文字</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const progressContainer = document.getElementById('progress-container');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>progressContainer.classList.remove('hidden');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const progressPercent = Math.round(((currentStep + 1) / steps.length) * 100);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('progress-text').innerText = `Question ${currentStep + 1} of ${steps.length}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('progress-percent').innerText = `${progressPercent}%`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('progress-bar').style.width = `${progressPercent}%`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 更新標題與副標題</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const questionTitle = document.getElementById('question-title');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const questionSubtitle = document.getElementById('question-subtitle');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>questionTitle.innerText = stepData.title;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>questionSubtitle.innerText = stepData.subtitle;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 更新選項網格</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const optionsGrid = document.getElementById('options-grid');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>optionsGrid.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 重新觸發卡片淡入效果</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const quizCard = document.getElementById('quiz-card');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>quizCard.classList.remove('fade-in');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>void quizCard.offsetWidth; // 觸發 reflow 重新渲染</p>
+<p class="p1"><span class="Apple-converted-space">            </span>quizCard.classList.add('fade-in');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>stepData.options.forEach(option =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const isSelected = selections[stepData.key]?.id === option.id;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const card = document.createElement('button');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>card.type = 'button';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>card.onclick = () =&gt; selectOption(stepData.key, option);</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 根據是否選取套用不同的 Tailwind 樣式（完美複刻圖片樣式）</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (isSelected) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>card.className = "w-full bg-purple-50/50 border-2 border-purple-600 rounded-2xl py-5 px-6 flex items-center justify-between text-left transition duration-200";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>card.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="flex items-center gap-3 text-base font-semibold text-[#1E293B]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="text-xl"&gt;${option.emoji}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>${option.text}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="flex items-center justify-center w-6 h-6 rounded-full bg-purple-600 text-white text-xs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>✓</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>card.className = "w-full bg-white border border-gray-200 rounded-2xl py-5 px-6 flex items-center justify-between text-left transition duration-200 hover:border-gray-300 hover:shadow-sm";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>card.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="flex items-center gap-3 text-base font-medium text-[#475569]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="text-xl"&gt;${option.emoji}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>${option.text}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>optionsGrid.appendChild(card);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 更新「返回」按鈕狀態</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const btnBack = document.getElementById('btn-back');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>btnBack.disabled = currentStep === 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 點擊選項後的處理</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function selectOption(key, option) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>selections[key] = option;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 立即重新渲染以顯示「打勾與紫色外框」的選取狀態</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderStep();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 稍微延遲 350 毫秒後跳轉至下一步，讓使用者感覺到「點擊確認」的平滑動效</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (currentStep &lt; steps.length - 1) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>currentStep++;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>renderStep();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showResults();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, 350);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 返回上一步</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function prevStep() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (currentStep &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>currentStep--;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderStep();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 顯示最終結果</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showResults() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 隱藏問答區與進度條</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('quiz-card').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('progress-container').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('btn-back').classList.add('opacity-0'); // 隱藏底部返回按鈕</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 顯示結果區</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const resultCard = document.getElementById('result-card');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>resultCard.classList.remove('hidden');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 生成底部的選取徽章</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const summaryBadges = document.getElementById('summary-badges');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>summaryBadges.innerHTML = '';</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 組合搜尋關鍵字 (Query)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let queryTerms = [];</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>steps.forEach(step =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const sel = selections[step.key];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (sel) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// 渲染已選標籤</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const badge = document.createElement('span');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-100 text-gray-700 text-xs font-medium rounded-full border border-gray-200";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>badge.innerHTML = `${sel.emoji} ${sel.text}`;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>summaryBadges.appendChild(badge);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// 收集要用於 Spotify 搜尋的英文關鍵字</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (sel.query) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>queryTerms.push(sel.query);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 建立 Spotify 搜尋網址</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const query = queryTerms.join(' ');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const spotifySearchUrl = `https://open.spotify.com/search/${encodeURIComponent(query)}/playlists`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 設定 Spotify 按鈕連結</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('spotify-btn').href = spotifySearchUrl;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 重新開始問答</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function resetQuiz() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentStep = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>selections = {};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('result-card').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('quiz-card').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('btn-back').classList.remove('opacity-0');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderStep();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
